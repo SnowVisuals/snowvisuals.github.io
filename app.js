@@ -9,7 +9,7 @@ const LAUNCHER_FILE = /\.(exe|msi|zip)$/i;
 
 // Если GitHub недоступен, показываем это:
 const FALLBACK = {
-  version: "v0.1.0",
+  version: "v0.1.1",
   url: `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`,
 };
 

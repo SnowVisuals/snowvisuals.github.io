@@ -9,8 +9,8 @@ const LAUNCHER_FILE = /\.(exe|msi|zip)$/i;
 
 // Прямая ссылка на файл релиза. Нужна, если GitHub API недоступен или уперся в лимит:
 // кнопка "Скачать" должна сразу начинать загрузку exe, а не открывать страницу релиза.
-const RELEASE_TAG = "v0.1.0";
-const LAUNCHER_NAME = "SnowVisuals-0.1.0.exe";
+const RELEASE_TAG = "v0.1.1";
+const LAUNCHER_NAME = "SnowVisuals-0.1.1.exe";
 const DIRECT_DOWNLOAD_URL = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${LAUNCHER_NAME}`;
 
 const FALLBACK = {
@@ -174,7 +174,7 @@ function applyRelease(info) {
   }
 }
 
-const CACHE_KEY = `sv-release-${GITHUB_USER}/${GITHUB_REPO}`;
+const CACHE_KEY = `sv-release-v2-${GITHUB_USER}/${GITHUB_REPO}`;
 const REFRESH_MS = 10 * 60 * 1000; // реже дергаем GitHub API: у него лимит 60 запросов в час на IP
 
 // useCache = true только при открытии страницы: не дергаем GitHub, если смотрели меньше 90 секунд назад
@@ -202,11 +202,13 @@ async function loadRelease(useCache) {
       if (LAUNCHER_FILE.test(a.name)) downloads += a.download_count;
     }));
 
-    const latest = releases.find((r) => !r.draft && !r.prerelease) || null;
-    const asset = latest && (latest.assets || []).find((a) => LAUNCHER_FILE.test(a.name));
+    // Берем последний релиз, в котором реально есть файл лаунчера:
+    // пустой релиз без ассетов не должен ломать кнопку "Скачать".
+    const latest = releases.find((r) => !r.draft && !r.prerelease && (r.assets || []).some((a) => LAUNCHER_FILE.test(a.name))) || null;
+    const asset = latest ? latest.assets.find((a) => LAUNCHER_FILE.test(a.name)) : null;
     const info = {
       version: latest ? latest.tag_name : FALLBACK.version,
-      url: asset ? directDownloadUrl(asset.browser_download_url) : (latest ? `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${latest.tag_name}/${LAUNCHER_NAME}` : FALLBACK.url),
+      url: asset ? directDownloadUrl(asset.browser_download_url) : DIRECT_DOWNLOAD_URL,
       size: asset ? asset.size : null,
       date: latest ? latest.published_at : null,
       downloads,

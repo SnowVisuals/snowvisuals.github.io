@@ -13,9 +13,16 @@ const RELEASE_TAG = "v0.1.1";
 const LAUNCHER_NAME = "SnowVisuals-0.1.1.exe";
 const DIRECT_DOWNLOAD_URL = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${LAUNCHER_NAME}`;
 
+// Скачивания, которые уже были у прошлых файлов релиза. GitHub считает
+// загрузки отдельно для каждого файла, поэтому при замене exe его счетчик
+// начинается с нуля. Это число прибавляется к текущим загрузкам и не даёт
+// общему счетчику на сайте обнулиться.
+const DOWNLOADS_BASE = 8;
+
 const FALLBACK = {
   version: RELEASE_TAG,
   url: DIRECT_DOWNLOAD_URL,
+  downloads: DOWNLOADS_BASE,
 };
 
 // Страница релиза вместо файла - всегда заменяем на прямую ссылку.
@@ -174,7 +181,7 @@ function applyRelease(info) {
   }
 }
 
-const CACHE_KEY = `sv-release-v2-${GITHUB_USER}/${GITHUB_REPO}`;
+const CACHE_KEY = `sv-release-v3-${GITHUB_USER}/${GITHUB_REPO}`;
 const REFRESH_MS = 10 * 60 * 1000; // реже дергаем GitHub API: у него лимит 60 запросов в час на IP
 
 // useCache = true только при открытии страницы: не дергаем GitHub, если смотрели меньше 90 секунд назад
@@ -196,9 +203,9 @@ async function loadRelease(useCache) {
     if (!res.ok) throw new Error(res.status);
     const releases = await res.json();
 
-    // Счетчик: сумма скачиваний файлов лаунчера во всех версиях
-    let downloads = 0;
-    releases.forEach((r) => r.assets.forEach((a) => {
+    // Счетчик: историческая база + скачивания файлов лаунчера во всех версиях
+    let downloads = DOWNLOADS_BASE;
+    releases.forEach((r) => (r.assets || []).forEach((a) => {
       if (LAUNCHER_FILE.test(a.name)) downloads += a.download_count;
     }));
 

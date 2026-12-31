@@ -1,17 +1,29 @@
 // ==================== НАСТРОЙКИ ====================
 // Впиши сюда свой ник на GitHub и название репозитория.
 // Версия, размер, ссылка "Скачать" и счетчик скачиваний берутся из GitHub Releases сами.
-const GITHUB_USER = "20mikael14-ai";
-const GITHUB_REPO = "snowvisuals";
+const GITHUB_USER = "SnowVisuals";
+const GITHUB_REPO = "snowvisuals.github.io";
 
 // Кнопка "Скачать" ведет на файл лаунчера: exe, msi или zip из последнего релиза.
 const LAUNCHER_FILE = /\.(exe|msi|zip)$/i;
 
-// Если GitHub недоступен, показываем это:
+// Прямая ссылка на файл релиза. Нужна, если GitHub API недоступен или уперся в лимит:
+// кнопка "Скачать" должна сразу начинать загрузку exe, а не открывать страницу релиза.
+const RELEASE_TAG = "v0.1.0";
+const LAUNCHER_NAME = "SnowVisuals-0.1.0.exe";
+const DIRECT_DOWNLOAD_URL = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${LAUNCHER_NAME}`;
+
 const FALLBACK = {
-  version: "v0.1.1",
-  url: `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`,
+  version: RELEASE_TAG,
+  url: DIRECT_DOWNLOAD_URL,
 };
+
+// Страница релиза вместо файла - всегда заменяем на прямую ссылку.
+function directDownloadUrl(url) {
+  const value = String(url || "");
+  if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/(latest|tag\/[^/]+)\/?$/.test(value)) return DIRECT_DOWNLOAD_URL;
+  return value || DIRECT_DOWNLOAD_URL;
+}
 
 // ==================== ФУНКЦИИ МОДА ====================
 const FEATURES = {
@@ -148,7 +160,7 @@ function applyRelease(info) {
   document.querySelectorAll(".js-version").forEach((el) => (el.textContent = info.version));
   document.querySelectorAll(".js-download").forEach((a) => {
     if (a.getAttribute("href") === "#download") return; // ссылка в меню просто листает к кнопке
-    a.href = info.url;
+    a.href = directDownloadUrl(info.url);
   });
   if (info.size) document.querySelectorAll(".js-size").forEach((el) => (el.textContent = formatSize(info.size)));
   if (info.date) document.querySelectorAll(".js-date").forEach((el) => (el.textContent = "от " + formatDate(info.date)));
@@ -163,7 +175,7 @@ function applyRelease(info) {
 }
 
 const CACHE_KEY = `sv-release-${GITHUB_USER}/${GITHUB_REPO}`;
-const REFRESH_MS = 90 * 1000; // пока страница открыта: 40 запросов в час, лимит GitHub - 60
+const REFRESH_MS = 10 * 60 * 1000; // реже дергаем GitHub API: у него лимит 60 запросов в час на IP
 
 // useCache = true только при открытии страницы: не дергаем GitHub, если смотрели меньше 90 секунд назад
 async function loadRelease(useCache) {
@@ -191,10 +203,10 @@ async function loadRelease(useCache) {
     }));
 
     const latest = releases.find((r) => !r.draft && !r.prerelease) || null;
-    const asset = latest && latest.assets.find((a) => LAUNCHER_FILE.test(a.name));
+    const asset = latest && (latest.assets || []).find((a) => LAUNCHER_FILE.test(a.name));
     const info = {
       version: latest ? latest.tag_name : FALLBACK.version,
-      url: asset ? asset.browser_download_url : FALLBACK.url,
+      url: asset ? directDownloadUrl(asset.browser_download_url) : (latest ? `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${latest.tag_name}/${LAUNCHER_NAME}` : FALLBACK.url),
       size: asset ? asset.size : null,
       date: latest ? latest.published_at : null,
       downloads,

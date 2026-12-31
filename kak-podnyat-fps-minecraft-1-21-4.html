@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как поднять FPS в Minecraft 1.21.4 — настройки и оптимизация</title>
+  <meta name="description" content="Как повысить FPS в Minecraft 1.21.4 на Fabric: модули Sodium и Lithium, настройки графики, правильный объём памяти и кнопка «Ускорить игру» в лаунчере SnowVisuals.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snowvisuals.github.io/kak-podnyat-fps-minecraft-1-21-4.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SnowVisuals">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://snowvisuals.github.io/kak-podnyat-fps-minecraft-1-21-4.html">
+  <meta property="og:title" content="Как поднять FPS в Minecraft 1.21.4">
+  <meta property="og:description" content="Модули оптимизации, FPS-настройки графики и память без вреда для системы — практический гайд.">
+  <meta property="og:image" content="https://snowvisuals.github.io/img/launcher-settings.png">
+  <meta name="theme-color" content="#0f1114">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Как поднять FPS в Minecraft 1.21.4",
+        "description": "Практический гайд по повышению FPS в Minecraft 1.21.4: модули оптимизации Fabric, настройки графики, выделение памяти и кнопка «Ускорить игру» в SnowVisuals.",
+        "image": "https://snowvisuals.github.io/img/launcher-settings.png",
+        "author": { "@type": "Organization", "name": "SnowVisuals" },
+        "publisher": { "@type": "Organization", "name": "SnowVisuals" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "inLanguage": "ru",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://snowvisuals.github.io/kak-podnyat-fps-minecraft-1-21-4.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://snowvisuals.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Как поднять FPS в Minecraft 1.21.4", "item": "https://snowvisuals.github.io/kak-podnyat-fps-minecraft-1-21-4.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116567627', 'ym');
+
+      ym(116567627, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116567627" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="img/favicon.png" alt="" width="24" height="24">
+      <span>Snow <b>Visuals</b></span>
+    </a>
+    <nav class="links">
+      <a href="index.html#features">Функции</a>
+      <a href="index.html#gallery">Скриншоты</a>
+      <a href="index.html#guides">Гайды</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/SnowVisuals/snowvisuals.github.io/releases/download/v0.1.1/SnowVisuals-0.1.1.exe" rel="noopener">Скачать</a>
+  </header>
+
+  <main class="article-wrap">
+    <article class="article">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span>/</span>Как поднять FPS в Minecraft 1.21.4
+      </nav>
+
+      <p class="pill">Гайд · Оптимизация · Minecraft 1.21.4</p>
+      <h1>Как поднять FPS в Minecraft 1.21.4</h1>
+      <p class="lead">Низкий FPS в Minecraft 1.21.4 чаще всего связан не с железом, а с настройками графики, нехваткой оптимизационных модов и слишком большим объёмом памяти. Разберём, что сделать по порядку, чтобы игра стала стабильнее.</p>
+
+      <div class="article-cta">
+        <a class="btn btn-big" href="https://github.com/SnowVisuals/snowvisuals.github.io/releases/download/v0.1.1/SnowVisuals-0.1.1.exe" rel="noopener">Скачать SnowVisuals v0.1.1</a>
+        <span class="muted">Windows 10/11 · 93,4 МБ · бесплатно</span>
+      </div>
+
+      <img src="img/launcher-settings.png" alt="Раздел настроек SnowVisuals с памятью и кнопкой «Ускорить игру»" width="1180" height="720" decoding="async">
+
+      <h2>Почему падает FPS</h2>
+      <p>В Minecraft 1.21.4 больше всего производительность просаживают:</p>
+      <ul>
+        <li>большая дальность прорисовки и симуляции;</li>
+        <li>облака, тени сущностей, частицы и размытие фона меню;</li>
+        <li>отсутствие оптимизационных модов для Fabric;</li>
+        <li>слишком маленький или, наоборот, завышенный объём выделенной памяти;</li>
+        <li>фоновые программы, браузер с десятками вкладок и устаревшие драйверы видеокарты.</li>
+      </ul>
+
+      <h2>Что уже делает SnowVisuals</h2>
+      <p>Лаунчер автоматически скачивает с официального CDN Modrinth и подключает восемь модулей оптимизации для Fabric 1.21.4:</p>
+      <ul>
+        <li><strong>Sodium</strong> — оптимизация рендера;</li>
+        <li><strong>Lithium</strong> — оптимизация игровой логики;</li>
+        <li><strong>ImmediatelyFast</strong> — ускорение немедленного рендера;</li>
+        <li><strong>EntityCulling</strong> — отключение отрисовки невидимых сущностей;</li>
+        <li><strong>FerriteCore</strong> — снижение потребления памяти;</li>
+        <li><strong>ModernFix</strong> — ускорение запуска и исправление узких мест;</li>
+        <li><strong>BadOptimizations</strong> — набор точечных оптимизаций;</li>
+        <li><strong>MoreCulling</strong> — дополнительная оптимизация отрисовки блоков.</li>
+      </ul>
+      <p>Моды хранятся в <code>%APPDATA%\snowvisuals\performance-mods</code> и передаются игре через <code>-Dfabric.addMods</code>, а не копируются в <code>.minecraft\mods</code>. Если какой-то из них уже установлен у тебя, лаунчер не создаст дубликат.</p>
+
+      <h2>FPS-настройки при первом запуске</h2>
+      <p>Если файла <code>options.txt</code> ещё нет, SnowVisuals при первом запуске создаёт настройки графики с упором на стабильный FPS:</p>
+      <ul>
+        <li>быстрый режим графики;</li>
+        <li>дальность прорисовки — 8 чанков, симуляции — 6 чанков;</li>
+        <li>частицы — «Мало», облака и тени сущностей выключены;</li>
+        <li>сглаживание биомов — 1, мипмапы — 2;</li>
+        <li>вертикальная синхронизация и размытие фона меню выключены.</li>
+      </ul>
+      <p>Если <code>options.txt</code> уже существует, лаунчер не трогает его без спроса. Открой «Настройки» → «Производительность» и нажми <strong>«Ускорить игру»</strong> — нужные параметры применятся, а остальные значения сохранятся.</p>
+
+      <h2>Как поднять FPS: пошагово</h2>
+      <ol class="steps">
+        <li><strong>Установи SnowVisuals.</strong> Лаунчер сам подключит моды оптимизации. Инструкция — в гайде <a href="kak-ustanovit-snowvisuals.html">«Как установить SnowVisuals»</a>.</li>
+        <li><strong>Проверь память.</strong> В «Настройках» лаунчера выбери объём памяти. Не ставь максимум: системе тоже нужна память. Лаунчер сам ограничивает значение с запасом: на 8 ГБ ОЗУ доступно до 5 ГБ, на 16 ГБ — до 12 ГБ.</li>
+        <li><strong>Нажми «Ускорить игру».</strong> Это применит FPS-настройки графики к уже существующему профилю.</li>
+        <li><strong>Снизь дальность прорисовки.</strong> Если FPS всё ещё низкий, уменьши дальность прорисовки до 6–8 чанков и симуляции до 4–6. Это даёт один из самых заметных приростов.</li>
+        <li><strong>Проверь графику.</strong> Выключи вертикальную синхронизацию, облака, тени сущностей и размытие меню. Частицы поставь на минимум.</li>
+        <li><strong>Закрой лишнее.</strong> Перед игрой закрой браузер и тяжёлые программы, обнови драйвер видеокарты и убедись, что используется Java 21.</li>
+      </ol>
+
+      <div class="note">
+        <p><strong>Важно:</strong> точный прирост FPS зависит от процессора, видеокарты, объёма ОЗУ и версии драйверов. Модули оптимизации и настройки графики не меняют геймплей — это стандартные инструменты Fabric.</p>
+      </div>
+
+      <h2>Если FPS всё ещё низкий</h2>
+      <p>Проверь журнал запуска <code>%APPDATA%\snowvisuals\logs\launch.log</code>: лаунчер пишет туда, какие модули оптимизации подключены, а какие пропущены, потому что уже есть в <code>.minecraft\mods</code>. Также стоит проверить, не запущен ли Minecraft со старыми JVM-аргументами и не переполнена ли память другими процессами.</p>
+      <p>Не устанавливай дополнительные «бустеры FPS» из случайных источников: они часто конфликтуют с Sodium и другими модами. Лучше сначала проверить настройки графики и память.</p>
+
+      <h2>Читайте также</h2>
+      <div class="related">
+        <a href="kak-ustanovit-snowvisuals.html">
+          <b>Как установить SnowVisuals</b>
+          <span>Скачивание, первый запуск и настройка лаунчера.</span>
+        </a>
+        <a href="hud-i-pvp-vizualy-snowvisuals.html">
+          <b>HUD и PvP-визуалы SnowVisuals</b>
+          <span>Что умеет встроенный мод и как его настроить.</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>Snow Visuals · v0.1.1 · <a href="index.html">На главную</a></p>
+    <p class="muted">Не является официальным продуктом Minecraft. Не связан с Mojang или Microsoft.</p>
+  </footer>
+</body>
+</html>

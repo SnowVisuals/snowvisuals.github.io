@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUD и PvP-визуалы SnowVisuals — обзор функций мода</title>
+  <meta name="description" content="Обзор функций SnowVisuals для Minecraft 1.21.4: HUD с FPS, координатами и кейстроком, PvP-визуалы, прицел, зум, следы, косметика и настройка меню по правому Shift.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snowvisuals.github.io/hud-i-pvp-vizualy-snowvisuals.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SnowVisuals">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://snowvisuals.github.io/hud-i-pvp-vizualy-snowvisuals.html">
+  <meta property="og:title" content="HUD и PvP-визуалы SnowVisuals">
+  <meta property="og:description" content="Что умеет встроенный визуальный мод SnowVisuals: HUD, PvP-функции, визуалы мира и утилиты.">
+  <meta property="og:image" content="https://snowvisuals.github.io/img/mod-hud.png">
+  <meta name="theme-color" content="#0f1114">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "HUD и PvP-визуалы SnowVisuals: обзор функций мода",
+        "description": "Обзор возможностей встроенного мода SnowVisuals для Minecraft 1.21.4: HUD, PvP-визуалы, визуальные эффекты, утилиты и настройка меню.",
+        "image": "https://snowvisuals.github.io/img/mod-hud.png",
+        "author": { "@type": "Organization", "name": "SnowVisuals" },
+        "publisher": { "@type": "Organization", "name": "SnowVisuals" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "inLanguage": "ru",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://snowvisuals.github.io/hud-i-pvp-vizualy-snowvisuals.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://snowvisuals.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "HUD и PvP-визуалы SnowVisuals", "item": "https://snowvisuals.github.io/hud-i-pvp-vizualy-snowvisuals.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116567627', 'ym');
+
+      ym(116567627, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116567627" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="img/favicon.png" alt="" width="24" height="24">
+      <span>Snow <b>Visuals</b></span>
+    </a>
+    <nav class="links">
+      <a href="index.html#features">Функции</a>
+      <a href="index.html#gallery">Скриншоты</a>
+      <a href="index.html#guides">Гайды</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/SnowVisuals/snowvisuals.github.io/releases/download/v0.1.1/SnowVisuals-0.1.1.exe" rel="noopener">Скачать</a>
+  </header>
+
+  <main class="article-wrap">
+    <article class="article">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span>/</span>HUD и PvP-визуалы SnowVisuals
+      </nav>
+
+      <p class="pill">Обзор · Встроенный мод · Minecraft 1.21.4</p>
+      <h1>HUD и PvP-визуалы SnowVisuals</h1>
+      <p class="lead">SnowVisuals — не только лаунчер, но и встроенный визуальный мод для Fabric. Он добавляет гибкий HUD, настройки прицела и анимаций, визуальные эффекты мира и косметику. Разберём, что именно есть в моде и как всё это настроить.</p>
+
+      <div class="article-cta">
+        <a class="btn btn-big" href="https://github.com/SnowVisuals/snowvisuals.github.io/releases/download/v0.1.1/SnowVisuals-0.1.1.exe" rel="noopener">Скачать SnowVisuals v0.1.1</a>
+        <span class="muted">Windows 10/11 · 93,4 МБ · бесплатно</span>
+      </div>
+
+      <img src="img/mod-visuals.png" alt="Меню мода SnowVisuals, категория «Визуалы»" width="1920" height="1080" decoding="async">
+
+      <h2>Как открыть меню мода</h2>
+      <p>Во время игры нажми <kbd>Правый Shift</kbd> — откроется меню SnowVisuals. Слева расположены категории, сверху поиск, а функции показаны карточками в две колонки. У каждой функции можно назначить клавишу, добавить её в избранное и настроить прямо в карточке: ползунки, цвета, режимы. Клавишу открытия меню можно поменять в настройках управления Minecraft в разделе «Snow Visuals».</p>
+
+      <h2>HUD: информация на экране</h2>
+      <p>HUD-модули помогают видеть важные показатели, не отвлекаясь от игры. Доступные элементы:</p>
+      <ul>
+        <li><strong>Watermark</strong> — снежинка, FPS, пинг и сервер в одной строке;</li>
+        <li><strong>TargetInfo</strong> — имя и здоровье игрока или моба под прицелом;</li>
+        <li><strong>Keystrokes</strong> — нажатые WASD, кнопки мыши и пробел;</li>
+        <li><strong>ArmorHUD</strong> — броня и её прочность;</li>
+        <li><strong>PotionHUD</strong> — активные эффекты и оставшееся время;</li>
+        <li><strong>TotemCounter</strong> — сколько тотемов лежит в инвентаре;</li>
+        <li><strong>ComboCounter</strong> — количество ударов подряд;</li>
+        <li><strong>ReachDisplay</strong> — дистанция последнего удара;</li>
+        <li><strong>FPS · Ping · CPS</strong> — кадры, пинг и клики в секунду;</li>
+        <li><strong>Coordinates</strong> — координаты с пересчётом для Незера;</li>
+        <li><strong>Speed · Direction</strong> — скорость в блоках в секунду и сторона света;</li>
+        <li><strong>Clock · SessionTime</strong> — реальное время и время в игре;</li>
+        <li><strong>ServerIP · Memory</strong> — адрес сервера и занятая память;</li>
+        <li><strong>Biome · Saturation</strong> — текущий биом, голод и насыщение.</li>
+      </ul>
+      <p>Все элементы выполнены в едином стиле, а в редакторе HUD их можно расставить мышкой в любом месте экрана.</p>
+
+      <img src="img/mod-hud.png" alt="HUD-модули SnowVisuals в меню мода" width="1920" height="1080" loading="lazy" decoding="async">
+
+      <h2>PvP-визуалы</h2>
+      <p>Категория PvP отвечает за ощущения от боя и внешний вид персонажа:</p>
+      <ul>
+        <li><strong>Zoom</strong> — приближение камеры, пока зажата клавиша; силу можно менять колесиком;</li>
+        <li><strong>HitColor</strong> — цвет подсветки сущностей при ударе;</li>
+        <li><strong>HitParticles</strong> — частицы при каждом ударе: криты, магия, сердечки, снежинки;</li>
+        <li><strong>HitSound</strong> — звук при попадании;</li>
+        <li><strong>KillEffect</strong> — молния или взрыв частиц при убийстве цели;</li>
+        <li><strong>NoHurtCam</strong> — отключает или ослабляет тряску камеры от урона;</li>
+        <li><strong>LowFire</strong> — опускает или скрывает огонь на экране;</li>
+        <li><strong>ViewModel</strong> — положение и размер предметов в руках;</li>
+        <li><strong>SwingSpeed</strong> — скорость анимации взмаха рукой;</li>
+        <li><strong>Crosshair</strong> — собственный прицел: стиль, размер, цвет и индикатор удара;</li>
+        <li><strong>TotemAnimation</strong> — размер анимации тотема на экране;</li>
+        <li><strong>ToggleSprint</strong> — постоянный бег без удержания Ctrl;</li>
+        <li><strong>AspectRatio</strong> — растянутое разрешение, как у многих PvP-игроков;</li>
+        <li><strong>Custom Enchantment</strong> — цвет блеска зачарованных предметов.</li>
+      </ul>
+
+      <h2>Визуалы и эффекты мира</h2>
+      <p>Для атмосферы и кастомизации есть отдельные категории «Визуалы» и «Мир»: Fullbright, BlockOutline, ItemScale, Trails, ArrowTrails, ChinaHat, JumpCircles, SelfNametag, NoVignette, NoBossBar, NoScoreboard, NoContainerBG, а также TimeChanger, Weather, SnowField, CustomFog и SkyColor. Например, можно включить снежинки вокруг себя, изменить время суток только у себя на клиенте или настроить цвет и дальность тумана.</p>
+
+      <img src="img/mod-friends.png" alt="Друзья, группы и косметика в моде SnowVisuals" width="1920" height="1080" loading="lazy" decoding="async">
+
+      <h2>Утилиты и косметика</h2>
+      <p>В категории «Утилиты» собраны небольшие, но полезные функции: время перед сообщениями в чате, пинг цифрами в списке игроков, снижение FPS при свёрнутой игре, снежинка у ника игроков с SnowVisuals, статус «Играет в Snow Visuals» в Discord и изменённое главное меню игры. Кроме этого, в моде есть косметика — крылья, шляпы, рюкзаки и мечи, которые видны в лаунчере и в игре.</p>
+
+      <div class="note">
+        <p><strong>Перед игрой на серверах</strong> проверь правила конкретного сервера: некоторые визуальные функции, HUD-элементы и ToggleSprint могут считаться преимуществом. SnowVisuals не меняет ванильный геймплей на уровне сервера, но ответственность за соблюдение правил остаётся на игроке.</p>
+      </div>
+
+      <h2>Как настроить мод под себя</h2>
+      <ol class="steps">
+        <li>Запусти Minecraft через SnowVisuals и зайди в мир или на сервер.</li>
+        <li>Нажми <kbd>Правый Shift</kbd>, чтобы открыть меню мода.</li>
+        <li>Выбери нужную категорию слева или найди функцию через поиск.</li>
+        <li>Включи функцию и настрой её в карточке: ползунки, цвет, режим.</li>
+        <li>При необходимости назначь клавишу и добавь функцию в избранное.</li>
+      </ol>
+      <p>Настройки мода сохраняются в <code>.minecraft\config\snowvisuals.json</code>, а лаунчер и мод используют общие данные друзей, групп и чата.</p>
+
+      <h2>Читайте также</h2>
+      <div class="related">
+        <a href="kak-ustanovit-snowvisuals.html">
+          <b>Как установить SnowVisuals</b>
+          <span>Пошаговая установка лаунчера и первый запуск.</span>
+        </a>
+        <a href="kak-podnyat-fps-minecraft-1-21-4.html">
+          <b>Как поднять FPS в Minecraft 1.21.4</b>
+          <span>Настройки графики и модули оптимизации.</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>Snow Visuals · v0.1.1 · <a href="index.html">На главную</a></p>
+    <p class="muted">Не является официальным продуктом Minecraft. Не связан с Mojang или Microsoft.</p>
+  </footer>
+</body>
+</html>
